@@ -1,0 +1,509 @@
+# Questionnaire metadata
+id: article14-v2
+title: "EU AI Act Article 14 — Human Oversight Compliance Assessment"
+description: >
+  Phase 2 tool. Each obligation is partitioned into a testability tier and
+  scored on a -100..+100 scale. Cluster verdicts apply AND-logic across items
+  (with explicit OR exceptions for Art.14(3) and Art.14(5)). Tier 3 items and
+  softgoals are reported as advisory flags and do not affect the verdict.
+version: "2.0.0"
+entryNodeId: intro
+
+# ── Clusters ────────────────────────────────────────────────────────────────
+clusters:
+  - id: cluster-delivery
+    label: Delivery of Oversight Measures
+    articleRef: "Art.14(3)"
+    decomposition: AND                       # FIX: changed from OR. All four
+                                             # items (T2, T3, T4, R2) must pass;
+                                             # any missing item fails the cluster
+                                             # and any suspended item suspends it.
+    description: >
+      All four delivery items must pass: the provider must build oversight
+      measures into the system (T2), document deployer-implementable measures
+      (T3), the deployer must implement those measures (T4), and must have
+      received the provider's specifications (R2). If any item is suspended
+      the cluster is suspended; if any item fails the cluster fails.
+
+  - id: cluster-monitoring
+    label: System Understandability & Monitoring
+    articleRef: "Art.14(4)(a)"
+    decomposition: AND
+    description: >
+      Whether the provider supplies adequate documentation of the system's
+      capacities, limitations, and operational characteristics (T5), and
+      whether the human-machine interface enables runtime monitoring (T6).
+
+  - id: cluster-bias
+    label: Automation Bias Awareness
+    articleRef: "Art.14(4)(b)"
+    decomposition: AND
+    description: >
+      Whether the provider supplies automation-bias awareness information
+      (T7). T8 is flagged as a Tier 3 advisory: the overseer's behavioural
+      obligation cannot be confirmed by artifact inspection.
+
+  - id: cluster-interpretation
+    label: Output Interpretation
+    articleRef: "Art.14(4)(c)"
+    decomposition: AND
+    description: >
+      Whether interpretation tools have been provided (T9) and whether the
+      overseer is trained or equipped to apply them in context (T10).
+
+  - id: cluster-intervention
+    label: Override, Disregard & Intervention
+    articleRef: "Art.14(4)(d-e)"
+    decomposition: AND
+    description: >
+      Whether override and reversal mechanisms are implemented and accessible
+      (T11, T12), and whether the system can be brought to a defined safe
+      state (T13, T14).
+
+  - id: cluster-biometric
+    label: Biometric Verification
+    articleRef: "Art.14(5)"
+    decomposition: AND
+    applicability:
+      nodeId: scope-q2
+      value: "yes"
+    description: >
+      Applicable only to biometric identification systems (Annex III §1(a)).
+      All G12 components must pass for the cluster to pass: dual-verification
+      procedure (Tier 1), verifier qualifications (T15, Tier 2), and deployer
+      enforcement (T16, Tier 2). G13 is advisory only — when the
+      disproportionality exception applies the cluster outcome must be
+      reinterpreted manually, since Tier 3 items never determine the verdict.
+
+# ── Gating preconditions ────────────────────────────────────────────────────
+# Cross-cutting items evaluated before clusters. When a precondition is not
+# passing, every dependent item is suspended rather than scored.
+#
+# NOTE: affectsClusters is NOT declared here. The compiler derives it from the
+# transitive requiresPreconditions graph (check-item requirements expanded
+# through precondition→precondition dependencies), so the diagram view can never
+# drift from what actually drives suspension. The single source of truth for the
+# dependency structure is requiresPreconditions (here + on each check item).
+
+gatingPreconditions:
+  - preconditionId: T1
+    label: Provider design of human-machine interface tools
+    articleRef: "Art.14(1)"
+    tier: 1
+    nodeId: gate-t1
+    requiresPreconditions: [R1]              # FIX: R1 missing suspends T1,
+                                             # which then cascades to all
+                                             # items that require T1.
+
+  - preconditionId: T2
+    label: Provider built oversight measures into the AI system
+    articleRef: "Art.14(3)(a)"
+    tier: 1
+    nodeId: q-t2
+    requiresPreconditions: [T1]              # FIX: T1 missing now suspends T2.
+
+  - preconditionId: T3
+    label: Provider documented deployer-implementable measures
+    articleRef: "Art.14(3)(b)"
+    tier: 1
+    nodeId: q-t3
+
+  - preconditionId: T4
+    label: Deployer implementation of provider's oversight specifications
+    articleRef: "Art.14(3)/Art.26"
+    tier: 2
+    nodeId: q-t4
+
+  - preconditionId: R1
+    label: Human-machine interface tools available to the overseer
+    articleRef: "Art.14(1)"
+    tier: 1
+    nodeId: gate-r1
+
+  - preconditionId: R2
+    label: Deployer oversight measure specifications produced
+    articleRef: "Art.14(3)(b)"
+    tier: 1
+    nodeId: q-r2
+
+  # Cluster-scoped resource preconditions (R3..R6).
+  - preconditionId: R3
+    label: System capability and limitation documentation exists
+    articleRef: "Art.14(4)(a)"
+    tier: 1
+    nodeId: q-r3
+
+  - preconditionId: R4
+    label: Output interpretation tools and methods provided
+    articleRef: "Art.14(4)(c)"
+    tier: 1
+    nodeId: q-r4
+
+  - preconditionId: R5
+    label: Override and reversal mechanisms exist
+    articleRef: "Art.14(4)(d)"
+    tier: 1
+    nodeId: q-r5
+
+  - preconditionId: R6
+    label: Safe-halt mechanism exists
+    articleRef: "Art.14(4)(e)"
+    tier: 1
+    nodeId: q-r6
+
+# ── Check items ─────────────────────────────────────────────────────────────
+checkItems:
+  # Delivery cluster
+  - elementId: T2
+    clusterId: cluster-delivery
+    tier: 1
+    label: Provider built oversight measures into the AI system
+    articleRef: "Art.14(3)(a)"
+    nodeId: q-t2
+    requiresPreconditions: [T1]              # FIX: suspended when T1 is absent.
+  - elementId: T3
+    clusterId: cluster-delivery
+    tier: 1
+    label: Provider documented deployer-implementable oversight measures
+    articleRef: "Art.14(3)(b)"
+    nodeId: q-t3
+  - elementId: T4
+    clusterId: cluster-delivery
+    tier: 2
+    label: Deployer implementation of provider's oversight specifications
+    articleRef: "Art.14(3)/Art.26"
+    nodeId: q-t4
+    requiresPreconditions: [T3, R2]
+  - elementId: R2
+    clusterId: cluster-delivery
+    tier: 1
+    label: Deployer received provider's oversight measure specifications
+    articleRef: "Art.14(3)(b)"
+    nodeId: q-r2
+
+  # Monitoring & Understanding cluster
+  - elementId: T5
+    clusterId: cluster-monitoring
+    tier: 2
+    label: Quality of capability/limitation documentation (T5)
+    articleRef: "Art.14(4)(a)"
+    nodeId: q-t5
+    requiresPreconditions: [R3, R1, T1]
+  - elementId: T6
+    clusterId: cluster-monitoring
+    tier: 2
+    label: Adequacy of monitoring capability via HMI (T6)
+    articleRef: "Art.14(4)(a)"
+    nodeId: q-t6
+    requiresPreconditions: [R3, R1, T1]
+
+  # Bias awareness cluster
+  - elementId: T7
+    clusterId: cluster-bias
+    tier: 2
+    label: Automation-bias awareness information (T7)
+    articleRef: "Art.14(4)(b)"
+    nodeId: q-t7
+    requiresPreconditions: [R1, T1]
+  - elementId: T8
+    clusterId: cluster-bias
+    tier: 3
+    label: Overseer actively guards against over-reliance (T8)
+    articleRef: "Art.14(4)(b)"
+    nodeId: q-t8
+
+  # Interpretation cluster
+  - elementId: T9
+    clusterId: cluster-interpretation
+    tier: 2
+    label: Quality of interpretation tools (T9)
+    articleRef: "Art.14(4)(c)"
+    nodeId: q-t9
+    requiresPreconditions: [R4, R1, T1]
+  - elementId: T10
+    clusterId: cluster-interpretation
+    tier: 2
+    label: Overseer trained/equipped to apply interpretation tools (T10)
+    articleRef: "Art.14(4)(c)"
+    nodeId: q-t10
+    requiresPreconditions: [R4, R1, T1]
+
+  # Intervention cluster
+  - elementId: T11
+    clusterId: cluster-intervention
+    tier: 2
+    label: Adequacy of override/reversal mechanisms (T11)
+    articleRef: "Art.14(4)(d)"
+    nodeId: q-t11
+    requiresPreconditions: [R5, R1, T1]
+  - elementId: T12
+    clusterId: cluster-intervention
+    tier: 2
+    label: Overseer trained to exercise override (T12)
+    articleRef: "Art.14(4)(d)"
+    nodeId: q-t12
+    requiresPreconditions: [R5, R1, T1]
+  - elementId: T13
+    clusterId: cluster-intervention
+    tier: 2
+    label: Quality of safe-halt mechanism implementation (T13)
+    articleRef: "Art.14(4)(e)"
+    nodeId: q-t13
+    requiresPreconditions: [R6, R1, T1]      # FIX: R1 added for consistency with
+                                             # sibling intervention items T11/T12/T14.
+  - elementId: T14
+    clusterId: cluster-intervention
+    tier: 2
+    label: Safe-halt mechanism accessibility for the deployment context (T14)
+    articleRef: "Art.14(4)(e)"
+    nodeId: q-t14
+    requiresPreconditions: [R6, R1, T1]
+
+  # Biometric verification cluster
+  - elementId: G12-procedure
+    clusterId: cluster-biometric
+    tier: 1
+    label: Documented dual-verification procedure exists
+    articleRef: "Art.14(5)"
+    nodeId: q-g12-procedure
+  - elementId: T15
+    clusterId: cluster-biometric
+    tier: 2
+    label: Verifier qualifications and independence (T15)
+    articleRef: "Art.14(5)"
+    nodeId: q-g12-quals
+  - elementId: T16
+    clusterId: cluster-biometric
+    tier: 2
+    label: Deployer enforcement that no action is taken on an unverified identification (T16)
+    articleRef: "Art.14(5)"
+    nodeId: q-t16
+  - elementId: G13
+    clusterId: cluster-biometric
+    tier: 3
+    label: Disproportionality exception (G13)
+    articleRef: "Art.14(5)"
+    nodeId: q-g13
+
+# ── GRL Goal Tree ───────────────────────────────────────────────────────────
+goalTree:
+  G1:
+    id: G1
+    label: Enable effective human oversight of high-risk AI system
+    articleRef: "Art.14(1)"
+    decomposition: AND
+    children: [G2, G5]
+
+  G2:
+    id: G2
+    label: Ensure oversight measures commensurate with risks
+    articleRef: "Art.14(3)"
+    decomposition: AND                      # Aligned with cluster-delivery (AND):
+                                            # Art.14(3)(a) build-in (G3) and (b)
+                                            # deployer-implementable (G4) are both
+                                            # required, so the traceability walk
+                                            # matches the cluster verdict operator.
+    children: [G3, G4]
+    parentId: G1
+    clusterId: cluster-delivery
+
+  G3:
+    id: G3
+    label: Build oversight measures into the AI system
+    articleRef: "Art.14(3)(a)"
+    decomposition: LEAF
+    parentId: G2
+    clusterId: cluster-delivery
+    items: [T2]                             # Art.14(3)(a): provider builds in.
+
+  G4:
+    id: G4
+    label: Establish deployer-implementable oversight measures
+    articleRef: "Art.14(3)(b)"
+    decomposition: LEAF
+    parentId: G2
+    clusterId: cluster-delivery
+    items: [T3, R2, T4]                     # Art.14(3)(b): documented, received,
+                                            # and implemented by the deployer.
+
+  G5:
+    id: G5
+    label: Enable oversight capabilities for assigned persons
+    articleRef: "Art.14(4)"
+    decomposition: AND
+    children: [G6, G7, G8, G9, G10]
+    parentId: G1
+
+  G6:
+    id: G6
+    label: Enable understanding of system capacities/limitations and operational monitoring
+    articleRef: "Art.14(4)(a)"
+    decomposition: LEAF
+    parentId: G5
+    clusterId: cluster-monitoring
+    items: [T5, T6]
+
+  G7:
+    id: G7
+    label: Enable awareness of automation bias tendency
+    articleRef: "Art.14(4)(b)"
+    decomposition: LEAF
+    parentId: G5
+    clusterId: cluster-bias
+    items: [T7]                             # T8 is a Tier-3 advisory, excluded
+                                            # from the scored verdict.
+
+  G8:
+    id: G8
+    label: Enable correct interpretation of system outputs
+    articleRef: "Art.14(4)(c)"
+    decomposition: LEAF
+    parentId: G5
+    clusterId: cluster-interpretation
+    items: [T9, T10]
+
+  G9:
+    id: G9
+    label: Enable decision to not use, disregard, override, or reverse outputs
+    articleRef: "Art.14(4)(d)"
+    decomposition: LEAF
+    parentId: G5
+    clusterId: cluster-intervention
+    items: [T11, T12]                       # Art.14(4)(d): override/reversal.
+
+  G10:
+    id: G10
+    label: Enable intervention in or interruption of system operation
+    articleRef: "Art.14(4)(e)"
+    decomposition: LEAF
+    parentId: G5
+    clusterId: cluster-intervention
+    items: [T13, T14]                       # Art.14(4)(e): safe-halt. Distinct
+                                            # from G9's items within the same
+                                            # cluster, so siblings can differ.
+
+  G11:
+    id: G11
+    label: Ensure no action or decision based on unverified identification
+    articleRef: "Art.14(5)"
+    decomposition: OR                       # Intentionally OR (unlike the AND
+                                            # cluster): G12 dual-verification and
+                                            # G13 disproportionality exception are
+                                            # legal alternatives under Art.14(5).
+                                            # cluster-biometric is AND only over
+                                            # G12's scored sub-components; G13 is a
+                                            # Tier-3 advisory excluded from the
+                                            # verdict, so there is no contradiction.
+    children: [G12, G13]
+    clusterId: cluster-biometric
+
+  G12:
+    id: G12
+    label: Achieve dual verification of identification by qualified persons
+    articleRef: "Art.14(5)"
+    decomposition: LEAF
+    parentId: G11
+    clusterId: cluster-biometric
+    items: [G12-procedure, T15, T16]        # The scored verification components.
+
+  G13:
+    id: G13
+    label: Disproportionality exception applies
+    articleRef: "Art.14(5)"
+    decomposition: LEAF
+    parentId: G11
+    clusterId: cluster-biometric
+    items: [G13]                            # Tier-3 advisory item; resolves to
+                                            # "advisory", never pass/fail.
+
+# ── Softgoals ───────────────────────────────────────────────────────────────
+softgoals:
+  - id: SG-1
+    label: Avoid harm to health
+    articleRef: "Art.14(2)"
+    category: RISK
+    note: >
+      Article 14(2) requires oversight to aim to prevent harm, not guarantee
+      it. Confirm that the implemented oversight measures are credible given
+      the system's failure modes and clinical/operational context.
+    contributions:
+      - { goalId: G10, type: Make }
+      - { goalId: G9,  type: Help }
+      - { goalId: G6,  type: Help }
+      - { goalId: G8,  type: Help }
+      - { goalId: G7,  type: "Some+" }
+      - { goalId: G3,  type: Help }
+      - { goalId: G4,  type: Help }
+      - { goalId: G12, type: Help }
+
+  - id: SG-2
+    label: Avoid harm to safety
+    articleRef: "Art.14(2)"
+    category: RISK
+    note: >
+      The G9/G10 override and intervention capabilities create the possibility
+      that human action causes harm the system would not have caused. This is
+      a deliberate trade-off in the legal text — review override training and
+      authority to act accordingly.
+    contributions:
+      - { goalId: G10, type: Make }
+      - { goalId: G9,  type: Help }
+      - { goalId: G6,  type: Help }
+      - { goalId: G8,  type: Help }
+      - { goalId: G7,  type: "Some+" }
+      - { goalId: G3,  type: Help }
+      - { goalId: G4,  type: Help }
+      - { goalId: G12, type: Help }
+
+  - id: SG-3
+    label: Avoid harm to fundamental rights
+    articleRef: "Art.14(2)"
+    category: RISK
+    note: >
+      Article 14(2)'s fundamental-rights softgoal is verifiable only through
+      operational monitoring — outside the scope of artifact inspection.
+    contributions:
+      - { goalId: G9,  type: Make }
+      - { goalId: G12, type: Make }
+      - { goalId: G10, type: Make }
+      - { goalId: G6,  type: Help }
+      - { goalId: G8,  type: Help }
+      - { goalId: G7,  type: "Some+" }
+      - { goalId: G3,  type: Help }
+      - { goalId: G4,  type: Help }
+
+  - id: SG-4
+    label: Avoid automation bias
+    articleRef: "Art.14(4)(b)"
+    category: RISK
+    note: >
+      Automation bias persists even after training. Awareness materials (T7)
+      contribute only weakly; operational measures (review steps, mandatory
+      verification) are the load-bearing mitigation.
+    contributions:
+      - { goalId: G7,  type: "Some+" }
+      - { goalId: G6,  type: Help }
+      - { goalId: G8,  type: "Some+" }
+      - { goalId: G9,  type: Help }
+      - { goalId: G12, type: Help }
+      - { goalId: G3,  type: "Some+" }
+      - { goalId: G4,  type: "Some+" }
+
+  - id: SG-5
+    label: Proportionality of oversight measures
+    articleRef: "Art.14(3-4)"
+    category: QUALITY
+    note: >
+      Structural tension with SG-4: more intensive oversight reduces
+      automation-bias risk but can exceed what is proportionate to the
+      system's risk profile. No single design choice resolves this — document
+      the proportionality reasoning explicitly.
+    contributions:
+      - { goalId: G3,  type: Help }
+      - { goalId: G4,  type: Help }
+      - { goalId: G10, type: Help }
+      - { goalId: G6,  type: "Some+" }
+      - { goalId: G7,  type: "Some+" }
+      - { goalId: G8,  type: "Some+" }
+      - { goalId: G9,  type: "Some+" }
+      - { goalId: G12, type: Help }
