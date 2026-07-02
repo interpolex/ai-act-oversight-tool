@@ -9,14 +9,11 @@ import { ChevronLeft, ChevronRight, Download } from "lucide-react";
 import { downloadAnswerExport } from "@/lib/export-answers";
 import { ClusterScoreCard } from "@/components/results/ClusterScoreCard";
 import { TraceabilityPanel } from "@/components/results/TraceabilityPanel";
-import { ComplianceBadge } from "@/components/results/ComplianceBadge";
-import { GlobalScoreCard } from "@/components/results/GlobalScoreCard";
 import { AdvisoryList } from "@/components/results/AdvisoryList";
 import { SoftgoalsTab } from "@/components/results/SoftgoalsTab";
 import { ResourcesTab } from "@/components/results/ResourcesTab";
 
 const TAB_ORDER = [
-  "overview",
   "clusters",
   "resources",
   "advisories",
@@ -45,16 +42,13 @@ export function ResultsFullscreen({
       transition={{ duration: 0.5 }}
     >
       <Tabs
-        defaultValue="overview"
+        defaultValue="clusters"
         tabOrder={TAB_ORDER}
         className="flex-1 flex flex-col h-full"
       >
         <div className="relative px-6 pt-6 pb-2">
           <div className="flex justify-center">
             <TabsList className="w-full max-w-xl">
-              <TabsTrigger value="overview" className="flex-1">
-                Overview
-              </TabsTrigger>
               <TabsTrigger value="clusters" className="flex-1">
                 Clusters
               </TabsTrigger>
@@ -90,10 +84,6 @@ export function ResultsFullscreen({
 
         <div className="flex-1 relative overflow-hidden">
           <TapZones />
-
-          <TabsContent value="overview" className="h-full overflow-y-auto">
-            <OverviewTab result={result} />
-          </TabsContent>
 
           <TabsContent value="clusters" className="h-full overflow-y-auto">
             <ClustersTab result={result} />
@@ -152,27 +142,6 @@ function TapZones() {
         </button>
       )}
     </>
-  );
-}
-
-function OverviewTab({ result }: { result: ComplianceResult }) {
-  return (
-    <div className="max-w-3xl mx-auto px-6 py-10 space-y-6">
-      <div className="flex flex-col items-center gap-4 text-center">
-        <ComplianceBadge result={result} />
-        <p className="text-xs text-muted-foreground">
-          {new Date(result.timestamp).toLocaleDateString("en-GB", {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-            hour: "2-digit",
-            minute: "2-digit",
-          })}
-        </p>
-      </div>
-
-      <GlobalScoreCard result={result} />
-    </div>
   );
 }
 

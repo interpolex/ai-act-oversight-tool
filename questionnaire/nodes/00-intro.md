@@ -5,15 +5,11 @@ type: message
 next: scope-q1
 ```
 
-Welcome to the EU AI Act Article 14 Human Oversight Compliance Assessment.
+This tool helps you assess how well a high-risk AI system meets the **human oversight** requirements of **EU AI Act Article 14**.
 
-This tool walks you through Article 14's obligations grouped into clusters. Each item is partitioned into a testability tier:
+It guides you through a series of plain-language questions, grouped into the key themes of effective oversight — understanding and monitoring the system, guarding against automation bias, interpreting its outputs, and being able to override or intervene. Your answers are traced back to the specific legal obligations they address, so the result is a **structured, explainable picture** rather than a simple pass or fail. The tool is designed to *support* your compliance work, not to decide it for you.
 
-- **Tier 1** items confirm whether a required artifact or mechanism exists (yes/no).
-- **Tier 2** items use a four-level rubric where you judge how comprehensive the supporting evidence is.
-- **Tier 3** items are surfaced as advisory flags and are not part of the scored verdict.
-
-Cluster verdicts apply AND-logic across items, with explicit OR-decomposition for Article 14(3) and Article 14(5). Softgoals and Tier 3 items appear alongside the verdict but never determine it.
+To use it, answer each question honestly based on your system and its documentation. At the end you receive a scored breakdown by theme, highlighting strengths, gaps, and guidance on where to focus next.
 
 ## scope-q1
 

@@ -11,7 +11,8 @@ import { CompletionTransition } from "./CompletionTransition";
 import { ResultsFullscreen } from "./ResultsFullscreen";
 import { EarlyExit } from "./EarlyExit";
 import { ProgressBar } from "./ProgressBar";
-import { ArrowLeft } from "lucide-react";
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 
 interface Props {
   questionnaire: Questionnaire;
@@ -70,23 +71,15 @@ export function AssessmentWizard({ questionnaire }: Props) {
 
   return (
     <div className="fixed inset-0 bg-background text-foreground overflow-hidden flex flex-col">
-      {showProgress && (
-        <ProgressBar
-          questionnaire={questionnaire}
-          answers={answers}
-          currentClusterId={wizard.currentClusterId}
-        />
-      )}
-
-      {showBack && (
-        <button
-          onClick={handleBack}
-          className="fixed top-6 left-6 z-50 p-2 rounded-lg text-muted-foreground/50 hover:text-foreground hover:bg-muted/50 transition-all"
-          aria-label="Go back"
-        >
-          <ArrowLeft className="w-5 h-5" />
-        </button>
-      )}
+      <Header onBack={showBack ? handleBack : undefined}>
+        {showProgress && (
+          <ProgressBar
+            questionnaire={questionnaire}
+            answers={answers}
+            currentClusterId={wizard.currentClusterId}
+          />
+        )}
+      </Header>
 
       <div className="flex-1 overflow-hidden">
         <AnimatePresence mode="wait" custom={direction}>
@@ -149,6 +142,8 @@ export function AssessmentWizard({ questionnaire }: Props) {
           )}
         </AnimatePresence>
       </div>
+
+      <Footer />
     </div>
   );
 }
