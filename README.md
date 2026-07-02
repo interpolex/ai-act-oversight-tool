@@ -42,6 +42,75 @@ printed local URL in your browser.
 | `npm run test:watch` | Run the test suite in watch mode |
 | `npm run lint` | Lint with ESLint |
 
+## Deployment
+
+The tool is a **fully static single-page app** — there is no backend. Everything
+(questionnaire flow, scoring engine, evaluator, traceability) runs in the browser,
+so deploying means building static files and serving them from any static host.
+
+### 1. Compile to static files
+
+```bash
+npm install
+npm run build
+```
+
+This runs the questionnaire compile step, type-checks, and emits the production
+bundle to **`dist/`** — plain HTML, JS, CSS, and assets with no server-side
+dependency. Everything needed to run the app lives in that folder.
+
+Verify the bundle locally before shipping it:
+
+```bash
+npm run preview   # serves dist/ on a local URL
+```
+
+### 2. Serve the `dist/` folder
+
+**Any static file server works.** A few options:
+
+```bash
+# quick local/one-off serve
+npx serve dist
+# or
+python3 -m http.server --directory dist 8080
+```
+
+**Managed static hosts** (point the host at this repo):
+
+| Host | Build command | Publish / output dir |
+| --- | --- | --- |
+| Netlify | `npm run build` | `dist` |
+| Vercel (framework preset: Vite) | `npm run build` | `dist` |
+| Cloudflare Pages | `npm run build` | `dist` |
+| GitHub Pages | `npm run build` | `dist` (publish via Actions or `gh-pages`) |
+
+**Self-hosted (nginx / Apache / S3+CloudFront):** run `npm run build` and copy the
+contents of `dist/` to the web root. Example nginx location block:
+
+```nginx
+location / {
+    root /var/www/ai-act-oversight-tool/dist;
+    try_files $uri /index.html;
+}
+```
+
+### Serving under a sub-path
+
+If the app is hosted at a sub-path rather than a domain root (e.g.
+`https://example.org/oversight-tool/`), set Vite's `base` before building so asset
+URLs resolve correctly:
+
+```ts
+// vite.config.ts
+export default defineConfig({
+  base: '/oversight-tool/',
+  // ...
+})
+```
+
+Then rebuild. Served from a domain root, no `base` change is needed.
+
 ## How the questionnaire is authored
 
 The questionnaire is **compiled from source**, so the model stays the single
