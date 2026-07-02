@@ -427,14 +427,9 @@ softgoals:
       it. Confirm that the implemented oversight measures are credible given
       the system's failure modes and clinical/operational context.
     contributions:
-      - { goalId: G10, type: Make }
-      - { goalId: G9,  type: Help }
-      - { goalId: G6,  type: Help }
-      - { goalId: G8,  type: Help }
-      - { goalId: G7,  type: "Some+" }
-      - { goalId: G3,  type: Help }
-      - { goalId: G4,  type: Help }
-      - { goalId: G12, type: Help }
+      - { goalId: G1,  type: Help }
+      - { goalId: G5,  type: Help }
+      - { goalId: G11, type: Help }
 
   - id: SG-2
     label: Avoid harm to safety
@@ -446,14 +441,10 @@ softgoals:
       a deliberate trade-off in the legal text — review override training and
       authority to act accordingly.
     contributions:
+      - { goalId: G1,  type: Help }
+      - { goalId: G5,  type: Help }
+      - { goalId: G9,  type: Hurt }
       - { goalId: G10, type: Make }
-      - { goalId: G9,  type: Help }
-      - { goalId: G6,  type: Help }
-      - { goalId: G8,  type: Help }
-      - { goalId: G7,  type: "Some+" }
-      - { goalId: G3,  type: Help }
-      - { goalId: G4,  type: Help }
-      - { goalId: G12, type: Help }
 
   - id: SG-3
     label: Avoid harm to fundamental rights
@@ -463,14 +454,9 @@ softgoals:
       Article 14(2)'s fundamental-rights softgoal is verifiable only through
       operational monitoring — outside the scope of artifact inspection.
     contributions:
-      - { goalId: G9,  type: Make }
-      - { goalId: G12, type: Make }
-      - { goalId: G10, type: Make }
-      - { goalId: G6,  type: Help }
-      - { goalId: G8,  type: Help }
-      - { goalId: G7,  type: "Some+" }
-      - { goalId: G3,  type: Help }
-      - { goalId: G4,  type: Help }
+      - { goalId: G1,  type: Help }
+      - { goalId: G5,  type: Help }
+      - { goalId: G9,  type: Help }
 
   - id: SG-4
     label: Avoid automation bias
@@ -481,13 +467,8 @@ softgoals:
       contribute only weakly; operational measures (review steps, mandatory
       verification) are the load-bearing mitigation.
     contributions:
-      - { goalId: G7,  type: "Some+" }
-      - { goalId: G6,  type: Help }
-      - { goalId: G8,  type: "Some+" }
-      - { goalId: G9,  type: Help }
-      - { goalId: G12, type: Help }
-      - { goalId: G3,  type: "Some+" }
-      - { goalId: G4,  type: "Some+" }
+      - { goalId: G7, type: Help }
+      - { goalId: G8, type: Help }
 
   - id: SG-5
     label: Proportionality of oversight measures
@@ -499,11 +480,7 @@ softgoals:
       system's risk profile. No single design choice resolves this — document
       the proportionality reasoning explicitly.
     contributions:
+      - { goalId: G2,  type: Help }
       - { goalId: G3,  type: Help }
       - { goalId: G4,  type: Help }
-      - { goalId: G10, type: Help }
-      - { goalId: G6,  type: "Some+" }
-      - { goalId: G7,  type: "Some+" }
-      - { goalId: G8,  type: "Some+" }
-      - { goalId: G9,  type: "Some+" }
-      - { goalId: G12, type: Help }
+      - { goalId: G5,  type: "Some+" }

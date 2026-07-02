@@ -44,7 +44,7 @@ export function ProgressBar({ questionnaire, answers, currentClusterId }: Props)
   if (totalQuestions === 0) return null;
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-40 h-1 flex bg-muted/30">
+    <div className="absolute inset-x-0 bottom-0 z-40 h-1 flex bg-muted/30">
       {segments.map((segment) => {
         const segmentWidth = (segment.totalQuestions / totalQuestions) * 100;
         const fillPercent =

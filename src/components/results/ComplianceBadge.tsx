@@ -8,38 +8,23 @@ interface ComplianceBadgeProps {
 export function ComplianceBadge({ result }: ComplianceBadgeProps) {
   if (result.status === "provisional-pass") {
     return (
-      <div className="space-y-2 text-center">
-        <Badge className="bg-green-600 hover:bg-green-700 text-white text-sm px-4 py-1.5">
-          Provisional Pass
-        </Badge>
-        <p className="text-xs text-muted-foreground max-w-md">
-          {result.rationale}
-        </p>
-      </div>
+      <Badge className="bg-green-600 hover:bg-green-700 text-white text-sm px-4 py-1.5">
+        Provisional Pass
+      </Badge>
     );
   }
 
   if (result.status === "suspended") {
     return (
-      <div className="space-y-2 text-center">
-        <Badge className="bg-amber-500 hover:bg-amber-600 text-white text-sm px-4 py-1.5">
-          Suspended
-        </Badge>
-        <p className="text-xs text-muted-foreground max-w-md">
-          {result.rationale}
-        </p>
-      </div>
+      <Badge className="bg-amber-500 hover:bg-amber-600 text-white text-sm px-4 py-1.5">
+        Suspended
+      </Badge>
     );
   }
 
   return (
-    <div className="space-y-2 text-center">
-      <Badge variant="destructive" className="text-sm px-4 py-1.5">
-        Fail
-      </Badge>
-      <p className="text-xs text-muted-foreground max-w-md">
-        {result.rationale}
-      </p>
-    </div>
+    <Badge variant="destructive" className="text-sm px-4 py-1.5">
+      Fail
+    </Badge>
   );
 }

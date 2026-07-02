@@ -1,5 +1,4 @@
 import { motion } from "framer-motion";
-import { Shield } from "lucide-react";
 import { useKeyboardNav } from "@/hooks/use-keyboard-nav";
 import { staggerContainer, staggerItem } from "@/lib/animations";
 import type { QuestionNode, Questionnaire } from "@/types/questionnaire";
@@ -28,13 +27,7 @@ export function WelcomeScreen({ node, questionnaire, onBegin }: Props) {
       animate="animate"
       exit={{ opacity: 0, y: -40, transition: { duration: 0.3 } }}
     >
-      <div className="max-w-lg text-center space-y-8">
-        <motion.div variants={staggerItem} className="flex justify-center">
-          <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center">
-            <Shield className="w-8 h-8 text-primary" />
-          </div>
-        </motion.div>
-
+      <div className="max-w-xl text-center space-y-8">
         <motion.div variants={staggerItem} className="space-y-2">
           <h1 className="text-3xl font-bold tracking-tight">
             EU AI Act Article 14
@@ -47,7 +40,7 @@ export function WelcomeScreen({ node, questionnaire, onBegin }: Props) {
         {node && (
           <motion.div
             variants={staggerItem}
-            className="text-sm text-muted-foreground leading-relaxed max-w-md mx-auto text-left space-y-3"
+            className="text-sm text-muted-foreground leading-relaxed max-w-md mx-auto text-center space-y-3"
           >
             <RichText text={node.text} />
           </motion.div>
